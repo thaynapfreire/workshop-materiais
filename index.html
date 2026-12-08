@@ -28,12 +28,44 @@
   }
   table { width: 100%; }
   img { max-width: 100%; }
+  html { scroll-behavior: smooth; }
+
+  /* Sumário clicável */
+  .toc-item {
+    display: flex; gap: 16px; padding: 10px 8px; margin: 0 -8px;
+    border-bottom: 1px solid #E4E6EA; border-radius: 8px;
+    color: #0B0B12; text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+  }
+  .toc-item:hover, .toc-item:focus-visible { background: #2F6FED0F; color: #2F6FED; outline: none; }
+  .toc-num { color: #2F6FED; font-weight: 600; width: 20px; flex-shrink: 0; }
+  h2[id] { scroll-margin-top: 24px; }
+
+  /* Textos justificados */
+  .page p, .page li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+  /* Prompts com botão de copiar */
+  .prompt { position: relative; padding-right: 60px !important; }
+  .copy-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 34px; height: 34px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #FFFFFFB3; background: #FFFFFF14; border: 1px solid #FFFFFF2E;
+    border-radius: 8px; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .copy-btn:hover { background: #FFFFFF26; color: #FFFFFF; }
+  .copy-btn.copied { background: #0B8F1D; border-color: #0B8F1D; color: #FFFFFF; }
+  .copy-btn svg { width: 16px; height: 16px; }
+
   @media (max-width: 700px) {
     .page { padding: 32px 20px; border-radius: 0; }
   }
   @media print {
     body { background: #fff; padding: 0; }
     .page { box-shadow: none; border-radius: 0; max-width: 100%; }
+    .copy-btn { display: none; }
+    .prompt { padding-right: 24px !important; }
   }
 </style>
 </head>
@@ -50,18 +82,18 @@
 
   <h2 style="font-size:24px; font-weight:600; margin:0 0 16px 0;">Sumário</h2>
   <div style="display:flex; flex-direction:column; gap:0; break-inside:avoid; margin-bottom:40px;">
-    <div style="display:flex; gap:16px; padding:10px 0; border-bottom:1px solid #E4E6EA;"><span style="color:#2F6FED; font-weight:600; width:20px;">1</span><span style="color:#0B0B12;">Introdução: por que este guia existe</span></div>
-    <div style="display:flex; gap:16px; padding:10px 0; border-bottom:1px solid #E4E6EA;"><span style="color:#2F6FED; font-weight:600; width:20px;">2</span><span style="color:#0B0B12;">O que é uma LLM (e por que isso importa na prática)</span></div>
-    <div style="display:flex; gap:16px; padding:10px 0; border-bottom:1px solid #E4E6EA;"><span style="color:#2F6FED; font-weight:600; width:20px;">3</span><span style="color:#0B0B12;">Engenharia de Prompt: o framework de 5 elementos</span></div>
-    <div style="display:flex; gap:16px; padding:10px 0; border-bottom:1px solid #E4E6EA;"><span style="color:#2F6FED; font-weight:600; width:20px;">4</span><span style="color:#0B0B12;">O que é uma Skill (e por que ela é mais poderosa que um prompt)</span></div>
-    <div style="display:flex; gap:16px; padding:10px 0; border-bottom:1px solid #E4E6EA;"><span style="color:#2F6FED; font-weight:600; width:20px;">5</span><span style="color:#0B0B12;">Um cuidado essencial: alucinação</span></div>
-    <div style="display:flex; gap:16px; padding:10px 0; border-bottom:1px solid #E4E6EA;"><span style="color:#2F6FED; font-weight:600; width:20px;">6</span><span style="color:#0B0B12;">As 3 Skills prontas para usar</span></div>
-    <div style="display:flex; gap:16px; padding:10px 0; border-bottom:1px solid #E4E6EA;"><span style="color:#2F6FED; font-weight:600; width:20px;">7</span><span style="color:#0B0B12;">Referência rápida</span></div>
-    <div style="display:flex; gap:16px; padding:10px 0;"><span style="color:#2F6FED; font-weight:600; width:20px;">8</span><span style="color:#0B0B12;">Bônus técnico: chatbot simples vs. arquitetura orquestrada</span></div>
+    <a href="#sec-1" class="toc-item"><span class="toc-num">1</span><span>Introdução: por que este guia existe</span></a>
+    <a href="#sec-2" class="toc-item"><span class="toc-num">2</span><span>O que é uma LLM (e por que isso importa na prática)</span></a>
+    <a href="#sec-3" class="toc-item"><span class="toc-num">3</span><span>Engenharia de Prompt: o framework de 5 elementos</span></a>
+    <a href="#sec-4" class="toc-item"><span class="toc-num">4</span><span>O que é uma Skill (e por que ela é mais poderosa que um prompt)</span></a>
+    <a href="#sec-5" class="toc-item"><span class="toc-num">5</span><span>Um cuidado essencial: alucinação</span></a>
+    <a href="#sec-6" class="toc-item"><span class="toc-num">6</span><span>As 3 Skills prontas para usar</span></a>
+    <a href="#sec-7" class="toc-item"><span class="toc-num">7</span><span>Referência rápida</span></a>
+    <a href="#sec-8" class="toc-item" style="border-bottom:none;"><span class="toc-num">8</span><span>Bônus técnico: chatbot simples vs. arquitetura orquestrada</span></a>
   </div>
 
   <div style="break-inside:avoid;">
-  <h2 style="font-size:26px; font-weight:700; margin:40px 0 16px 0; break-after:avoid;">1. Introdução: por que este guia existe</h2>
+  <h2 id="sec-1" style="font-size:26px; font-weight:700; margin:40px 0 16px 0; break-after:avoid;">1. Introdução: por que este guia existe</h2>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 14px 0;">Durante o workshop "Do Zero ao MVP com IA" você viu, na prática, como usar IA generativa para acelerar um ciclo completo de produto, da pesquisa de mercado até uma apresentação de alto impacto.</p>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 14px 0;">Este guia foi criado para ser o seu material de consulta depois do workshop. <br>Aqui você encontrará os principais conceitos apresentados na aula, explicações mais detalhadas, exemplos práticos e as três Skills completas para reutilizar sempre que enfrentar um novo desafio.</p>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 14px 0;">A ideia central que atravessa todo esse material é simples:</p>
@@ -76,7 +108,7 @@
   
 
   <div style="break-inside:avoid;">
-  <h2 style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">2. O que é uma LLM</h2>
+  <h2 id="sec-2" style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">2. O que é uma LLM</h2>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 14px 0;">LLM significa Large Language Model, Modelo de Linguagem de Grande Escala, <br>é a tecnologia por trás de ferramentas como ChatGPT, Claude e Gemini etc.</p>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 14px 0;">Uma LLM não pensa como um humano, ela prevê qual é a próxima palavra mais provável, token por token, com base em padrões aprendidos durante o treinamento sobre uma quantidade massiva de texto.</p>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 14px 0;">Isso parece simples, mas em escala gigantesca esse mecanismo produz respostas que parecem raciocínio, análise e até criatividade.</p>
@@ -102,7 +134,7 @@
   </div>
   
   </div><div style="break-inside:avoid;">
-  <h2 style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">3. Engenharia de Prompt</h2>
+  <h2 id="sec-3" style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">3. Engenharia de Prompt</h2>
   <ul style="margin:0 0 16px 0; padding-left:20px; font-size:16px; line-height:1.65; color:#0B0B12;">
     <li style="margin-bottom:8px;">Toda resposta começa com um bom prompt: quanto melhor o contexto fornecido, maior a chance de receber uma resposta útil<br></li>
     <li>Um prompt ruim gera respostas genéricas;<br>Um bom prompt reduz ambiguidades e orienta a IA exatamente para o resultado esperado</li>
@@ -127,7 +159,7 @@
   </table>
 
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 12px 0;">Exemplo aplicado, juntando os 5 elementos em um só prompt:</p>
-  <div style="background:#0B0B12; color:#FFFFFF; border-radius:12px; padding:20px 24px; margin:0 0 20px 0; font-size:14.5px; line-height:1.6; font-family: ui-monospace, 'SF Mono', Consolas, monospace; break-inside:avoid;">Você é um Product Manager especializado em bancos e precisa criar uma jornada para clientes aposentados, considere aspectos emocionais, financeiros e digitais, não proponha apenas produtos. Organize em tabela.</div>
+  <div class="prompt" style="background:#0B0B12; color:#FFFFFF; border-radius:12px; padding:20px 24px; margin:0 0 20px 0; font-size:14.5px; line-height:1.6; font-family: ui-monospace, 'SF Mono', Consolas, monospace; break-inside:avoid;"><button type="button" class="copy-btn" title="Copiar prompt" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>Você é um Product Manager especializado em bancos e precisa criar uma jornada para clientes aposentados, considere aspectos emocionais, financeiros e digitais, não proponha apenas produtos. Organize em tabela.</div>
 
   <div style="background:#F5F6F8; border:1px solid #E4E6EA; border-left:3px solid #2F6FED; border-radius:12px; padding:18px 24px; margin:0 0 8px 0; break-inside:avoid;">
     <p style="font-size:16px; font-weight:600; color:#0B0B12; margin:0 0 6px 0;">Regra de ouro: trate a IA como alguém competente mas que acabou de entrar na empresa.</p>
@@ -136,7 +168,7 @@
   </div>
 
   <div style="break-inside:avoid;">
-  <h2 style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">4. O que é uma Skill</h2>
+  <h2 id="sec-4" style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">4. O que é uma Skill</h2>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 20px 0;">Uma Skill é um conjunto de instruções reutilizável que dá à IA um papel específico e um processo a seguir, em vez de escrever um prompt novo toda vez, você escreve a receita uma vez e reaproveita sempre que precisar daquele tipo de tarefa.</p>
 
   <h3 style="font-size:19px; font-weight:600; margin:0 0 12px 0; break-after:avoid;">A diferença na prática</h3>
@@ -158,7 +190,7 @@
   </div>
 
   <div style="break-inside:avoid;">
-  <h2 style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">5. Um cuidado essencial: alucinação</h2>
+  <h2 id="sec-5" style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">5. Um cuidado essencial: alucinação</h2>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 14px 0;">O que é: a IA inventa com confiança, principalmente números e fontes.</p>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 20px 0;">Uma resposta bem escrita não é garantia de que o dado é verdadeiro.</p>
 
@@ -171,7 +203,7 @@
 
   <div style="break-before:page;"></div>
   <div style="break-inside:avoid;">
-  <h2 style="font-size:26px; font-weight:700; margin:0 0 16px 0; break-after:avoid;">6. As 3 Skills prontas para usar</h2>
+  <h2 id="sec-6" style="font-size:26px; font-weight:700; margin:0 0 16px 0; break-after:avoid;">6. As 3 Skills prontas para usar</h2>
   <p style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 14px 0;">Copie o texto abaixo (a partir de "Você vai atuar...") e cole como a primeira mensagem em uma conversa nova com o Claude, ChatGPT ou outra LLM.</p>
   <div style="font-size:16px; line-height:1.65; color:#0B0B12; margin:0 0 14px 0;"><p data-start="4269" data-end="4361" class="PDq2pG_selectionAnchorContainer"><strong data-start="4269" data-end="4361">As três Skills foram pensadas para funcionar como uma linha de produção de conhecimento.</strong><span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
 <p data-start="4366" data-end="4444">Em vez de começar cada projeto do zero, você percorre sempre o mesmo processo:</p>
@@ -189,7 +221,7 @@
   <div style="background:#F5F6F8; border:1px solid #E4E6EA; border-radius:12px; padding:16px 20px; margin:0 0 18px 0; break-inside:avoid;">
     <p style="font-size:15px; color:#0B0B12; margin:0;"><strong>Quando usar:</strong> quando você só tem um convite ou desafio vago, e precisa estruturar o que ainda falta saber antes de começar a pensar em solução.</p>
   </div>
-  <div style="background:#0B0B12; color:#FFFFFF; border-radius:12px; padding:22px 24px; margin:0 0 24px 0; font-size:14px; line-height:1.75; font-family: ui-monospace, 'SF Mono', Consolas, monospace; break-inside:avoid; white-space:pre-wrap;">Você vai atuar como um facilitador de Kickoff de Projeto, me ajudando
+  <div class="prompt" style="background:#0B0B12; color:#FFFFFF; border-radius:12px; padding:22px 24px; margin:0 0 24px 0; font-size:14px; line-height:1.75; font-family: ui-monospace, 'SF Mono', Consolas, monospace; break-inside:avoid; white-space:pre-wrap;"><button type="button" class="copy-btn" title="Copiar prompt" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>Você vai atuar como um facilitador de Kickoff de Projeto, me ajudando
 a estruturar um novo desafio antes de eu começar a pensar em solução.
 
 Regras:
@@ -221,7 +253,7 @@ Comece agora com a primeira pergunta.</div>
   <div style="background:#F5F6F8; border:1px solid #E4E6EA; border-radius:12px; padding:16px 20px; margin:0 0 18px 0; break-inside:avoid;">
     <p style="font-size:15px; color:#0B0B12; margin:0;"><strong>Quando usar:</strong> depois do briefing e antes da ideação, para levantar evidência real de mercado antes de gerar hipóteses.</p>
   </div>
-  <div style="background:#0B0B12; color:#FFFFFF; border-radius:12px; padding:22px 24px; margin:0 0 24px 0; font-size:14px; line-height:1.75; font-family: ui-monospace, 'SF Mono', Consolas, monospace; break-inside:avoid; white-space:pre-wrap;">Você vai atuar como um facilitador de pesquisa de mercado, me
+  <div class="prompt" style="background:#0B0B12; color:#FFFFFF; border-radius:12px; padding:22px 24px; margin:0 0 24px 0; font-size:14px; line-height:1.75; font-family: ui-monospace, 'SF Mono', Consolas, monospace; break-inside:avoid; white-space:pre-wrap;"><button type="button" class="copy-btn" title="Copiar prompt" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>Você vai atuar como um facilitador de pesquisa de mercado, me
 ajudando a montar um dossiê de dados antes de eu partir para o
 discovery de produto.
 
@@ -267,7 +299,7 @@ Comece agora com a primeira pergunta.</div>
   <div style="background:#F5F6F8; border:1px solid #E4E6EA; border-radius:12px; padding:16px 20px; margin:0 0 18px 0; break-inside:avoid;">
     <p style="font-size:15px; color:#0B0B12; margin:0;"><strong>Quando usar:</strong> depois de ter o briefing e, se aplicável, o dossiê de dados, para conduzir o ciclo completo de produto.</p>
   </div>
-  <div style="background:#0B0B12; color:#FFFFFF; border-radius:12px; padding:22px 24px; margin:0 0 24px 0; font-size:14px; line-height:1.75; font-family: ui-monospace, 'SF Mono', Consolas, monospace; break-inside:avoid; white-space:pre-wrap;">Você vai atuar como um facilitador de Product Discovery, me guiando
+  <div class="prompt" style="background:#0B0B12; color:#FFFFFF; border-radius:12px; padding:22px 24px; margin:0 0 24px 0; font-size:14px; line-height:1.75; font-family: ui-monospace, 'SF Mono', Consolas, monospace; break-inside:avoid; white-space:pre-wrap;"><button type="button" class="copy-btn" title="Copiar prompt" aria-label="Copiar prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>Você vai atuar como um facilitador de Product Discovery, me guiando
 por um ciclo completo de produto: Problema, Persona, Jornada,
 Ideias, Priorização, MVP, Apresentação Final.
 
@@ -320,7 +352,7 @@ Comece agora fazendo a primeira pergunta da Etapa 1.</div>
   
 
   <div style="break-inside:avoid;">
-  <h2 style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">7. Referência rápida</h2>
+  <h2 id="sec-7" style="font-size:26px; font-weight:700; margin:44px 0 16px 0; break-after:avoid;">7. Referência rápida</h2>
   <div style="display:flex; flex-direction:column; gap:10px; margin:0 0 28px 0;">
     <div style="display:flex; gap:12px; align-items:flex-start; break-inside:avoid;"><span style="color:#2F6FED; flex-shrink:0; margin-top:2px;">•</span><p style="font-size:15px; line-height:1.6; color:#0B0B12; margin:0;">LLM não pensa, prevê a próxima palavra, mas em escala isso parece raciocínio.</p></div>
     <div style="display:flex; gap:12px; align-items:flex-start; break-inside:avoid;"><span style="color:#2F6FED; flex-shrink:0; margin-top:2px;">•</span><p style="font-size:15px; line-height:1.6; color:#0B0B12; margin:0;">Todo prompt bom tem: Objetivo, Contexto, Persona, Restrições, Formato.</p></div>
@@ -336,7 +368,7 @@ Comece agora fazendo a primeira pergunta da Etapa 1.</div>
 
   <div style="break-before:page;"></div>
   <div style="display:inline-flex; align-items:center; padding:4px 12px; border-radius:999px; background:#1B3A7314; color:#2F6FED; font-size:12px; font-weight:500; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:12px;">Bônus técnico</div>
-  <h2 style="font-size:26px; font-weight:700; margin:0 0 8px 0; break-after:avoid;">8. Chatbot simples vs. arquitetura orquestrada</h2>
+  <h2 id="sec-8" style="font-size:26px; font-weight:700; margin:0 0 8px 0; break-after:avoid;">8. Chatbot simples vs. arquitetura orquestrada</h2>
   <p style="font-size:16px; line-height:1.6; color:#5B6270; margin:0 0 24px 0;">A diferença não está em "ter IA" ou não, está em quantas peças coordenadas existem entre a pergunta do cliente e a resposta.</p>
 
   <div style="break-inside:avoid; margin-bottom:16px;">
@@ -443,5 +475,47 @@ Comece agora fazendo a primeira pergunta da Etapa 1.</div>
 
 <div style="font-size: 16px; line-height: 1; font-family: Inter, sans-serif; position: absolute; left: 314px; top: 288px"></div>
 </div>
+<script>
+  (function () {
+    var copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    var checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } finally { document.body.removeChild(ta); }
+    }
+
+    document.querySelectorAll('.prompt').forEach(function (block) {
+      var btn = block.querySelector('.copy-btn');
+      if (!btn) return;
+      var text = block.textContent.trim();
+      var timer;
+
+      btn.addEventListener('click', function () {
+        var done = function () {
+          btn.classList.add('copied');
+          btn.title = 'Copiado!';
+          btn.innerHTML = checkIcon;
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            btn.classList.remove('copied');
+            btn.title = 'Copiar prompt';
+            btn.innerHTML = copyIcon;
+          }, 2000);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else {
+          fallbackCopy(text); done();
+        }
+      });
+    });
+  })();
+</script>
 </body>
 </html>
